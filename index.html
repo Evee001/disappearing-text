@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Write or Lose It — Disappearing Text</title>
+    <meta name="description" content="A writing app for beating writer's block: stop typing for 5 seconds and everything you wrote disappears." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ef4444'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-state="idle">
+    <div class="bar" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
+    <main class="shell">
+      <header>
+        <h1>Write or <em>lose it.</em></h1>
+        <p id="status" role="status">Start typing. If you stop for 5 seconds, everything disappears.</p>
+      </header>
+
+      <div class="controls">
+        <label>Grace period
+          <select id="limit">
+            <option value="3">3 seconds</option>
+            <option value="5" selected>5 seconds</option>
+            <option value="10">10 seconds</option>
+          </select>
+        </label>
+        <label>Word goal
+          <select id="goal">
+            <option value="50">50 words</option>
+            <option value="150" selected>150 words</option>
+            <option value="300">300 words</option>
+            <option value="500">500 words</option>
+          </select>
+        </label>
+        <span class="count"><span id="words">0</span> / <span id="goalLabel">150</span> words</span>
+      </div>
+
+      <label class="sr-only" for="editor">Your writing</label>
+      <textarea id="editor" spellcheck="true" placeholder="Once upon a time…"></textarea>
+
+      <div class="safe" id="safe" hidden>
+        <p>You hit your goal. Your words are safe now.</p>
+        <div>
+          <button id="copy">Copy text</button>
+          <button id="download" class="primary">Download .txt</button>
+          <button id="again">Start over</button>
+        </div>
+      </div>
+
+      <footer>
+        Started life as a Python CustomTkinter app, rebuilt for the browser. Nothing you write leaves this page.
+        <a href="https://github.com/Evee001/disappearing-text" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
