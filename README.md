@@ -2,7 +2,7 @@
 
 A writing app for beating writer's block. Start typing, and if you stop for 5 seconds, everything you wrote disappears.
 
-**Live demo:** https://disappearing-text.vercel.app
+**Live demo:** https://disappearing-text-enoch.vercel.app
 
 ## Features
 
